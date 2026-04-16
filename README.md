@@ -11,6 +11,8 @@ The system is structured using Hexagonal Architecture (Ports and Adapters), wher
 
 ## Tech Stack
 - Java
+- Maven
+- Docker
 
 ## What this project demonstrates
 - Separation of concerns using Hexagonal Architecture
