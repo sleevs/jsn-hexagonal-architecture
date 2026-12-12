@@ -1,0 +1,71 @@
+
+🧠 REGRA DE OURO
+
+README não é documentação interna.
+É material de venda técnica.
+
+🚫 ERROS QUE MATAM SEU README
+
+README vazio
+
+README só com stack
+
+README muito longo
+
+README técnico demais
+
+README sem prints
+
+
+🧱 ESTRUTURA IDEAL (ordem importa)
+✅ É:
+
+✅ problema claro
+
+Uma plataforma de pedidos precisa continuar funcionando mesmo quando serviços ficam indisponíveis. A comunicação síncrona aumenta o acoplamento e pode causar falhas em cascata.
+
+Era necessário manter baixo acoplamento entre serviços, garantir consistência dos eventos publicados e permitir evolução independente de cada microsserviço.
+
+
+✅ solução clara
+
+Escolhi Arquitetura Hexagonal para manter as regras de negócio independentes do framework. 
+Os microsserviços se comunicam por eventos utilizando Kafka. 
+A publicação de eventos utiliza Outbox Pattern para evitar inconsistências entre banco de dados e broker. 
+A autenticação é centralizada, enquanto cada serviço valida JWT localmente, 
+reduzindo dependências durante as requisições.
+
+✅ prova de entrega
+
+✅ Arquitetura Hexagonal   DONE
+✅ Spring Boot 3 + Java 21   DONE
+✅ Spring Security + JWT + RBAC    DOING
+✅ Kafka                   DONE
+✅ Outbox Pattern          TODO
+✅ Retry + DLQ         TODO
+✅ Idempotência         TODO
+✅ PostgreSQL         DONE
+✅ Docker Compose         DONE
+✅ Testcontainers         TODO
+✅ Observabilidade (Micrometer, Prometheus, Grafana)         TODO
+✅ GitHub Actions                                       TODO
+✅ Testes unitários e integração                           TODO
+
+
+facilidade de uso
+
+maturidade profissional
+1️⃣ TÍTULO + FRASE DE VALOR (primeiro impacto)
+2️⃣ PROBLEMA REAL (dor do cliente)
+3️⃣ SOLUÇÃO (o que você construiu)
+4️⃣ FUNCIONALIDADES (bullet points fortes)
+5️⃣ STACK (enxuto)
+6️⃣ ARQUITETURA (simples, visual)
+7️⃣ COMO RODAR (confiança técnica)
+8️⃣ DEMO / PRINTS (VENDE MAIS QUE TEXTO)
+9️⃣ DECISÕES TÉCNICAS (maturidade)
+🔟 PRÓXIMOS PASSOS (mostra visão)
+
+
+
+

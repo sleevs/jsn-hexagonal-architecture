@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: jsn-lab-ecom-order
+
+  datasource:
+    url: jdbc:postgresql://localhost:5440/ecommerce_db
+    username: jsn
+    password: maximus
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update # desenvolvimento
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+    
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring:
+          json:
+            add:
+              type:
+                headers: false
+
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "br.com.mses.adapters.in.messaging.dto,br.com.mses.adapters.out.messaging.dto"
+            use:
+              type:
+                headers: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    br.com.mses: DEBUG
+    org:
+      hibernate:
+        SQL: DEBUG
+        tool:
+          schema: TRACE
+    
